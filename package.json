@@ -34,10 +34,10 @@
 	},
 	"private": true,
 	"scripts": {
-		"build": "react-router build",
+		"build": "react-router build && cp build/client/__spa-fallback.html build/client/404.html",
 		"cf-typegen": "wrangler types && react-router typegen",
 		"check": "tsc && react-router build && wrangler deploy --dry-run",
-		"deploy": "npm run build && wrangler deploy build/server/index.js --assets=build/client --name site-lunas",
+		"deploy": "npm run build && wrangler deploy",
 		"dev": "react-router dev",
 		"preview": "npm run build && vite preview",
 		"typecheck": "npm run typegen && tsc -b"
