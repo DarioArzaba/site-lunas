@@ -1,26 +1,23 @@
 {
 	"$schema": "./node_modules/wrangler/config-schema.json",
 	"name": "site-lunas",
-	"main": "workers/app.ts",
 	"compatibility_date": "2025-10-08",
-	"compatibility_flags": ["nodejs_compat"],
 	"observability": {
 		"enabled": true
 	},
-	"upload_source_maps": true,
 	"assets": {
-		"directory": "build/client"
-	},
-	"vars": {
-		"VALUE_FROM_CLOUDFLARE": "Hello from Cloudflare"
+		"directory": "build/client",
+		"not_found_handling": "404-page"
 	},
 	"build": {
 		"command": "npm run build"
 	},
-  "routes": [
-    {
-      "pattern": "lunas.darioarzaba.com",
-      "custom_domain": true
-    }
-  ]
+	"workers_dev": false,
+	"preview_urls": false,
+	"routes": [
+		{
+			"pattern": "lunas.darioarzaba.com",
+			"custom_domain": true
+		}
+	]
 }
